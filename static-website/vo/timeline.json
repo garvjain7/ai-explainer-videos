@@ -1,0 +1,27 @@
+{
+ "_note": "Locked ElevenLabs voiceover assets/voiceover.mp3 (43.73 s), used unaltered. Times are VOICE seconds from faster-whisper (medium, hi) word timestamps in vo/words_hi.json. Film time = voice time + OFF (0.33). *word* = caption keyword.",
+ "off": 0.33,
+ "phrases": [
+  [0.00, 1.70, "Aapke *business* se milne se pehle,"],
+  [2.10, 4.70, "aapke customers aksar aapki *website* dekhte hain."],
+  [4.94, 6.55, "Lekin kya aapki website"],
+  [6.62, 9.70, "aapki business ki *actual quality* ko reflect karti hai?"],
+  [9.92, 11.85, "*Elbow Grease* mein hum design karte hain,"],
+  [11.94, 13.88, "aisi *websites* jo aapke brand ko"],
+  [13.92, 16.35, "ek *distinctive digital identity* deti hain."],
+  [16.66, 18.00, "*Striking visuals,*"],
+  [18.00, 19.20, "*refined typography,*"],
+  [19.28, 20.45, "*immersive layouts,*"],
+  [20.50, 21.52, "*elegant animations,*"],
+  [21.56, 22.85, "and *smooth navigation.*"],
+  [23.28, 25.90, "Aapke products aur services ki *professional presentation,*"],
+  [25.94, 28.60, "ek aise design mein jo *attractive* bhi ho,"],
+  [28.74, 30.40, "aur explore karna *easy* bhi,"],
+  [30.54, 32.15, "*desktop* ho ya *smartphone,*"],
+  [32.30, 34.50, "har screen par ek *seamless experience.*"],
+  [34.86, 37.55, "Kyunki aapki website sirf ek *online address* nahi,"],
+  [37.74, 40.00, "woh aapke brand ka *first impression* hai."],
+  [40.14, 41.42, "Make that *impression count*"],
+  [41.46, 43.45, "with *Elbow Grease Business Solutions.*"]
+ ]
+}

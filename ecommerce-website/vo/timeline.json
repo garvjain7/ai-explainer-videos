@@ -1,0 +1,381 @@
+{
+ "_note": "Locked voiceover assets/voiceover.mp3 (57.97 s), used unaltered. Times are VOICE seconds from faster-whisper word timestamps (vo/words_whisper.json, plus per-segment passes) and silencedetect pauses. Lines 17-18 are spoken in English.",
+ "lines": [
+  [
+   0.0,
+   2.2,
+   "Online shopping mein product haath mein nahi hota,"
+  ],
+  [
+   2.54,
+   4.71,
+   "brand ka experience screen par hota hai."
+  ],
+  [
+   4.9,
+   7.04,
+   "Fashion mein visual appeal matter karti hai,"
+  ],
+  [
+   7.3,
+   8.95,
+   "electronics mein product details,"
+  ],
+  [
+   9.24,
+   10.7,
+   "beauty mein product presentation,"
+  ],
+  [
+   10.7,
+   13.95,
+   "aur daily essentials mein quick and convenient shopping."
+  ],
+  [
+   14.1,
+   16.44,
+   "Product alag hai, customers alag hai,"
+  ],
+  [
+   16.74,
+   18.09,
+   "shopping behaviour alag hai."
+  ],
+  [
+   18.34,
+   20.17,
+   "Toh websites ek jaisi kyun dikhein?"
+  ],
+  [
+   20.64,
+   23.89,
+   "Elbow Grease mein hum aapke business ko template mein fit nahi karte."
+  ],
+  [
+   24.04,
+   27.93,
+   "Hum aapke business ke around customised e-commerce websites design karte hain."
+  ],
+  [
+   28.1,
+   31.2,
+   "Attractive product displays, intuitive navigation,"
+  ],
+  [
+   31.32,
+   33.9,
+   "mobile-friendly layouts aur seamless checkout."
+  ],
+  [
+   33.95,
+   35.96,
+   "Aur har element ka ek purpose hai."
+  ],
+  [
+   36.2,
+   37.84,
+   "Aur sirf customer experience nahi,"
+  ],
+  [
+   38.04,
+   42.8,
+   "product listings, inventory aur order management bhi aapki business requirements ke according."
+  ],
+  [
+   42.95,
+   45.73,
+   "Because an e-commerce website shouldn't just look good."
+  ],
+  [
+   45.99,
+   49.14,
+   "It should make shopping easier and running your business simpler."
+  ],
+  [
+   49.3,
+   52.45,
+   "Apne brand ko dijiye ek unique digital storefront."
+  ],
+  [
+   52.72,
+   55.87,
+   "Your brand, your identity, your online store."
+  ],
+  [
+   56.16,
+   57.76,
+   "Comment karein — WEBSITE."
+  ]
+ ],
+ "words": {
+  "product1": 0.9,
+  "haath": 1.3,
+  "brand": 2.54,
+  "experience": 3.12,
+  "screen": 3.52,
+  "fashion": 4.9,
+  "visual": 5.72,
+  "appeal": 6.04,
+  "electronics": 7.3,
+  "details": 8.36,
+  "beauty": 9.26,
+  "presentation": 10.1,
+  "daily": 11.24,
+  "essentials": 11.54,
+  "quick": 12.28,
+  "convenient": 12.96,
+  "shopping6": 13.5,
+  "productAlag": 14.1,
+  "customers": 15.56,
+  "behaviour": 17.16,
+  "toh": 18.34,
+  "websites": 18.66,
+  "ekJaisi": 19.04,
+  "dikhein": 19.92,
+  "elbow": 20.64,
+  "template": 22.6,
+  "fitNahi": 23.24,
+  "hum11": 24.04,
+  "around": 25.22,
+  "customised": 25.46,
+  "ecommerce": 26.3,
+  "design": 27.18,
+  "attractive": 28.1,
+  "displays": 29.2,
+  "intuitive": 29.92,
+  "navigation": 30.5,
+  "mobile": 31.32,
+  "layouts": 32.04,
+  "seamless": 32.92,
+  "checkout": 33.34,
+  "element": 34.5,
+  "purpose": 35.3,
+  "customerExp": 36.72,
+  "listings": 38.42,
+  "inventory": 39.18,
+  "order": 40.06,
+  "management": 40.36,
+  "requirements": 41.78,
+  "because": 42.95,
+  "lookGood": 45.14,
+  "easier": 46.78,
+  "running": 47.76,
+  "simpler": 48.54,
+  "apne": 49.3,
+  "unique": 50.92,
+  "digital": 51.42,
+  "storefront": 51.84,
+  "yourBrand": 52.72,
+  "identity": 53.94,
+  "onlineStore": 55.1,
+  "comment": 56.2,
+  "websiteCTA": 56.92
+ },
+ "phrases": [
+  [
+   0.0,
+   0.88,
+   "*Online shopping* mein"
+  ],
+  [
+   0.9,
+   2.2,
+   "product *haath* mein nahi hota,"
+  ],
+  [
+   2.54,
+   3.5,
+   "*brand* ka experience"
+  ],
+  [
+   3.52,
+   4.71,
+   "*screen* par hota hai."
+  ],
+  [
+   4.9,
+   5.7,
+   "*Fashion* mein"
+  ],
+  [
+   5.72,
+   7.04,
+   "*visual appeal* matter karti hai,"
+  ],
+  [
+   7.3,
+   8.02,
+   "*Electronics* mein"
+  ],
+  [
+   8.04,
+   8.95,
+   "product *details*,"
+  ],
+  [
+   9.24,
+   9.76,
+   "*Beauty* mein"
+  ],
+  [
+   9.78,
+   10.68,
+   "product *presentation*,"
+  ],
+  [
+   10.7,
+   12.26,
+   "aur *daily essentials* mein"
+  ],
+  [
+   12.28,
+   13.95,
+   "*quick* and *convenient* shopping."
+  ],
+  [
+   14.1,
+   15.5,
+   "*Product* alag hai,"
+  ],
+  [
+   15.56,
+   16.44,
+   "*customers* alag hai,"
+  ],
+  [
+   16.74,
+   18.09,
+   "shopping *behaviour* alag hai."
+  ],
+  [
+   18.34,
+   20.17,
+   "Toh websites *ek jaisi* kyun dikhein?"
+  ],
+  [
+   20.64,
+   22.06,
+   "*Elbow Grease* mein hum"
+  ],
+  [
+   22.08,
+   23.22,
+   "aapke business ko template mein"
+  ],
+  [
+   23.24,
+   23.89,
+   "*fit nahi* karte."
+  ],
+  [
+   24.04,
+   25.44,
+   "Hum aapke business ke *around*"
+  ],
+  [
+   25.46,
+   27.93,
+   "*customised* e-commerce websites design karte hain."
+  ],
+  [
+   28.1,
+   29.85,
+   "Attractive *product displays*,"
+  ],
+  [
+   29.92,
+   31.2,
+   "intuitive *navigation*,"
+  ],
+  [
+   31.32,
+   32.88,
+   "*mobile-friendly* layouts"
+  ],
+  [
+   32.92,
+   33.9,
+   "aur seamless *checkout*."
+  ],
+  [
+   33.95,
+   35.96,
+   "Aur har element ka ek *purpose* hai."
+  ],
+  [
+   36.2,
+   37.84,
+   "Aur sirf *customer experience* nahi,"
+  ],
+  [
+   38.04,
+   39.15,
+   "*product listings*,"
+  ],
+  [
+   39.18,
+   40.04,
+   "*inventory* aur"
+  ],
+  [
+   40.06,
+   41.02,
+   "*order management* bhi"
+  ],
+  [
+   41.04,
+   42.8,
+   "aapki business *requirements* ke according."
+  ],
+  [
+   42.95,
+   44.54,
+   "Because an e-commerce website"
+  ],
+  [
+   44.56,
+   45.73,
+   "shouldn't just *look good*."
+  ],
+  [
+   45.99,
+   47.3,
+   "It should make shopping *easier*"
+  ],
+  [
+   47.32,
+   49.14,
+   "and running your business *simpler*."
+  ],
+  [
+   49.3,
+   50.9,
+   "Apne brand ko dijiye"
+  ],
+  [
+   50.92,
+   52.45,
+   "ek *unique digital storefront*."
+  ],
+  [
+   52.72,
+   53.9,
+   "*Your brand*,"
+  ],
+  [
+   53.94,
+   54.9,
+   "*your identity*,"
+  ],
+  [
+   54.92,
+   55.87,
+   "*your online store*."
+  ],
+  [
+   56.16,
+   57.76,
+   "Comment karein — *WEBSITE*."
+  ]
+ ]
+}

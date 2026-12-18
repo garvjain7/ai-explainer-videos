@@ -1,0 +1,132 @@
+[
+ {
+  "id": "v01",
+  "say": "कंपनी रजिस्टर करवा ली?",
+  "text": "Company register karwa li?",
+  "mood": "a curious, slightly surprised, questioning tone, at a moderate pace",
+  "gap": 0.3,
+  "speed": 1.22,
+  "pitch": 0.6,
+  "tempo": 1.08
+ },
+ {
+  "id": "v02",
+  "say": "लेकिन क्या आपका बिज़नेस, स्टार्टअप इंडिया के अंडर रिकग्नाइज़्ड भी है?",
+  "text": "Lekin kya aapka business Startup India ke under recognized bhi hai?",
+  "mood": "an intrigued, attention-grabbing, questioning tone, at a moderate pace",
+  "gap": 0.45,
+  "speed": 1.196,
+  "pitch": 0.4,
+  "tempo": 1.08
+ },
+ {
+  "id": "v03",
+  "say": "कंपनी रजिस्ट्रेशन और डी पी आई आई टी रिकग्निशन, दोनों अलग चीज़ें हैं।",
+  "text": "Company registration aur DPIIT Recognition, dono alag cheezein hain.",
+  "mood": "a confident, conversational and clear tone, at a moderate pace",
+  "gap": 0.5,
+  "speed": 1.171,
+  "pitch": 0,
+  "tempo": 1.08
+ },
+ {
+  "id": "v04",
+  "say": "स्स्टार्टअप इंडिया रिकग्निशन के थ्रू, एलिजिबल बिज़नेसेज़ को गवर्नमेंट स्कीम्स, फंडिंग ऑपर्च्युनिटीज़,",
+  "text": "Startup India Recognition ke through, eligible businesses ko government schemes, funding opportunities,",
+  "mood": "an energetic, upbeat and optimistic tone, at a slightly fast pace",
+  "gap": 0.15,
+  "speed": 1.318,
+  "pitch": 0.5,
+  "tempo": 1.1
+ },
+ {
+  "id": "v05",
+  "say": "प्पेटेंट फाइलिंग बेनिफिट्स, और पब्लिक प्रोक्योरमेंट में सर्टेन रिलैक्सेशन्स मिल सकती हैं।",
+  "text": "patent filing benefits aur public procurement mein certain relaxations mil sakti hain.",
+  "mood": "an energetic, upbeat and optimistic tone, at a slightly fast pace",
+  "gap": 0.45,
+  "speed": 1.318,
+  "pitch": 0.5,
+  "tempo": 1.1
+ },
+ {
+  "id": "v06",
+  "say": "और ट्वेंटी ट्वेंटी सिक्स में, गवर्नमेंट ने रेगुलर स्टार्टअप्स के लिए टर्नओवर लिमिट बढ़ाकर, दो सौ करोड़ रुपये कर दी है।",
+  "text": "Aur 2026 mein, government ne regular startups ke liye turnover limit badhakar 200 crore rupaye kar di hai.",
+  "mood": "an excited, emphatic and energetic tone, at a moderate pace",
+  "gap": 0.5,
+  "speed": 1.12,
+  "pitch": 0.7,
+  "tempo": 1.0
+ },
+ {
+  "id": "v07",
+  "say": "अगर आपका बिज़नेस इनोवेशन, प्रोडक्ट इम्प्रूवमेंट, या स्केलेबल बिज़नेस मॉडल पर काम कर रहा है,",
+  "text": "Agar aapka business innovation, product improvement ya scalable business model par kaam kar raha hai,",
+  "mood": "a clear, authoritative and steady tone, at a moderate pace",
+  "gap": 0.2,
+  "speed": 1.159,
+  "pitch": -0.2,
+  "tempo": 1.08
+ },
+ {
+  "id": "v08",
+  "say": "तो आप रिकग्निशन के लिए एलिजिबल हो सकते हैं।",
+  "text": "toh aap recognition ke liye eligible ho sakte hain.",
+  "mood": "a clear, authoritative and reassuring tone, at a moderate pace",
+  "gap": 0.75,
+  "speed": 1.135,
+  "pitch": -0.2,
+  "tempo": 1.08
+ },
+ {
+  "id": "v09",
+  "say": "लेकिन रिकग्निशन मिलने का मतलब, ऑटोमैटिक फंडिंग या टैक्स एग्ज़ेम्प्शन नहीं है।",
+  "text": "Lekin recognition milne ka matlab automatic funding ya tax exemption nahi hai.",
+  "mood": "a calm, serious and measured tone, at a slow pace",
+  "gap": 0.3,
+  "speed": 1.049,
+  "pitch": -0.8,
+  "tempo": 1.0
+ },
+ {
+  "id": "v10",
+  "say": "इनके लिए सेपरेट एलिजिबिलिटी कंडीशन्स होती हैं।",
+  "text": "Inke liye separate eligibility conditions hoti hain.",
+  "mood": "a calm, serious and measured tone, at a slow pace",
+  "gap": 0.6,
+  "speed": 1.049,
+  "pitch": -0.9,
+  "tempo": 1.0
+ },
+ {
+  "id": "v11",
+  "say": "एल्बो ग्रीस में, हम आपको एलिजिबिलिटी असेसमेंट, डॉक्यूमेंटेशन, और एप्लीकेशन प्रोसेस में गाइड करते हैं।",
+  "text": "Elbow Grease mein, hum aapko eligibility assessment, documentation aur application process mein guide karte hain.",
+  "mood": "a warm, friendly and trustworthy tone, at a moderate pace",
+  "gap": 0.45,
+  "speed": 1.147,
+  "pitch": -0.3,
+  "tempo": 1.08
+ },
+ {
+  "id": "v12",
+  "say": "क्या आपका बिज़नेस एलिजिबल है?",
+  "text": "Kya aapka business eligible hai?",
+  "mood": "an energetic, engaging, questioning tone, at a moderate pace",
+  "gap": 0.35,
+  "speed": 1.244,
+  "pitch": 0.6,
+  "tempo": 1.05
+ },
+ {
+  "id": "v13",
+  "say": "कमेन्ट करें, स्स्टार्टअप!",
+  "text": "Comment karein — STARTUP.",
+  "mood": "an energetic, encouraging and happy tone, at a moderate pace",
+  "gap": 0,
+  "speed": 1.1,
+  "pitch": 0.9,
+  "tempo": 1.0
+ }
+]
