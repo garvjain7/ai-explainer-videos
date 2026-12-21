@@ -143,7 +143,7 @@ function s1(c, v) {
 }
 
 // ═══════════ S2 · does it reflect you? (4.94 → 9.92) ═══════════
-function s2(c, v) {
+function s2(c, v, o = {}) {
   const { s, pg, cam } = SC.s2; pg.draw(x => S.tplD(x));
   const p = E(v, 4.94, 3.8, eio), dn = E(v, 8.35, .5, ei);
   const yaw = lerp(-.38, .14, p), r = lerp(5.6, 5.0, p);
@@ -154,7 +154,7 @@ function s2(c, v) {
   c.drawImage(render3D(s, cam, { focus: r, aper: 30 + 60 * dn, vig: .5 }), 0, 0, W, H);
   // callouts on "actual quality"
   S.TPL_MARKS.forEach(([px, py, lab], i) => {
-    const t0 = 7.7 + i * .2, a = E(v, t0, .25, eo) * (1 - E(v, 8.4, .25)); if (a <= 0) return;
+    const t0 = 7.7 + i * .2, a = o.marks ? 1 : E(v, t0, .25, eo) * (1 - E(v, 8.4, .25)); if (a <= 0) return;
     const [x, y] = project(V3(px / 1000 - .8, 1 - py / 1000, .001), cam);
     const lx = x + (i === 1 ? -20 : 40), ly = y - 150 - i * 30;
     c.save(); c.globalAlpha = a; c.strokeStyle = '#FF5A3C'; c.lineWidth = 3;
@@ -165,7 +165,7 @@ function s2(c, v) {
     c.restore();
   });
   // scan line that wipes to the studio
-  if (v > 9.62) { const q = E(v, 9.62, .3, ei), y = q * H; c.fillStyle = 'rgba(255,248,235,.95)'; c.fillRect(0, y - 3, W, 6);
+  if (!o.marks && v > 9.62) { const q = E(v, 9.62, .3, ei), y = q * H; c.fillStyle = 'rgba(255,248,235,.95)'; c.fillRect(0, y - 3, W, 6);
     const g = c.createLinearGradient(0, y - 120, 0, y); g.addColorStop(0, 'rgba(255,240,220,0)'); g.addColorStop(1, 'rgba(255,240,220,.35)'); c.fillStyle = g; c.fillRect(0, y - 120, W, 120); }
 }
 
@@ -443,27 +443,43 @@ function s7c(c, v) {
 }
 
 // ═══════════ S8 · end card (40.14 → end) ═══════════
+// four showcase sites as phone cards: they carry the warm palette into the navy close
+let THUMBS; function thumbs() {
+  if (THUMBS) return THUMBS;
+  const mk = fn => { const o = document.createElement('canvas'); o.width = 1080; o.height = 1920; const x = o.getContext('2d'); fn(x); return o; };
+  THUMBS = [mk(x => S.shilaM(x, {})), mk(x => S.emberM(x, {})), mk(x => S.kohraHero(x, { open: 1, head: 1, t: 1 })), mk(x => S.ostraM(x, { head: 1, bottleImg: 1 }))];
+  return THUMBS;
+}
 function endCard(c, v) {
   const NAVY = '#0E1B47', Y = '#F5B800';
   c.fillStyle = NAVY; c.fillRect(0, 0, W, H);
-  const g = c.createRadialGradient(540, 760, 50, 540, 760, 1200); g.addColorStop(0, 'rgba(60,80,150,.35)'); g.addColorStop(1, 'rgba(14,27,71,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  // warm handoff: the letterpress paper's ember glow cools into brand navy
+  const wa = lerp(.34, .1, E(v, 40.2, 1.6, eio));
+  const gw = c.createRadialGradient(540, 430, 40, 540, 430, 900); gw.addColorStop(0, `rgba(232,150,90,${wa})`); gw.addColorStop(1, 'rgba(232,150,90,0)'); c.fillStyle = gw; c.fillRect(0, 0, W, H);
+  const g = c.createRadialGradient(540, 1000, 50, 540, 1000, 1100); g.addColorStop(0, 'rgba(60,80,150,.32)'); g.addColorStop(1, 'rgba(14,27,71,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
   const k = t => E(v, t, .55, eo);
+  // showcase fan
+  const TH = thumbs(), cw = 172, ch = cw * 16 / 9;
+  TH.forEach((im, i) => { const a = E(v, 40.15 + i * .09, .7, eo); if (a <= 0) return; const o = i - 1.5;
+    c.save(); c.globalAlpha = Math.min(1, a * 1.4); c.translate(540 + o * 196, 420 + Math.abs(o) * 22 + (1 - a) * 420); c.rotate(o * .07 * a + (1 - a) * o * .3);
+    c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 40; c.shadowOffsetY = 18; rr(c, -cw / 2 - 7, -ch / 2 - 7, cw + 14, ch + 14, 24); c.fillStyle = '#15161A'; c.fill(); c.shadowColor = 'transparent';
+    rr(c, -cw / 2, -ch / 2, cw, ch, 18); c.clip(); c.drawImage(im, -cw / 2, -ch / 2, cw, ch); c.restore(); });
   // logo
-  const a1 = k(41.6); c.save(); c.globalAlpha = a1; const mh = 150, m = IM.monoW ?? IM.mono; c.drawImage(m, 540 - m.width * mh / m.height / 2, 380 + (1 - a1) * 30, m.width * mh / m.height, mh);
-  const wd = IM.wordW, wh = 74, ww = wd.width * wh / wd.height; c.drawImage(wd, 540 - Math.min(ww, 820) / 2, 580 + (1 - a1) * 30, Math.min(ww, 820), wh * Math.min(1, 820 / ww)); c.restore();
+  const a1 = k(40.6); c.save(); c.globalAlpha = a1; const mh = 104, m = IM.monoW ?? IM.mono; c.drawImage(m, 540 - m.width * mh / m.height / 2, 652 + (1 - a1) * 30, m.width * mh / m.height, mh);
+  const wd = IM.wordW, wh = 56, ww = wd.width * wh / wd.height; c.drawImage(wd, 540 - Math.min(ww, 700) / 2, 778 + (1 - a1) * 30, Math.min(ww, 700), wh * Math.min(1, 700 / ww)); c.restore();
   // closing line
-  const a2 = k(41.9); c.save(); c.globalAlpha = a2; txt(c, 'Make that', 540, 860 + (1 - a2) * 30, F('IS', 400, 96), '#FFFFFF', 'center'); txt(c, 'impression count.', 540, 960 + (1 - a2) * 30, F('ISi', 400, 96), Y, 'center'); c.restore();
+  const a2 = k(40.25); c.save(); c.globalAlpha = a2; txt(c, 'Make that', 540, 940 + (1 - a2) * 30, F('IS', 400, 84), '#FFFFFF', 'center'); txt(c, 'impression count.', 540, 1028 + (1 - a2) * 30, F('ISi', 400, 84), Y, 'center'); c.restore();
   // CTA
-  const a3 = k(42.3); c.save(); c.globalAlpha = a3; const cw = 700, ch = 108; pill(c, 540 - cw / 2, 1050 + (1 - a3) * 30, cw, ch, Y);
-  txt(c, 'Get your website designed', 540, 1050 + (1 - a3) * 30 + 68, F('IN', 700, 38), NAVY, 'center'); c.restore();
+  const a3 = k(41.0); c.save(); c.globalAlpha = a3; const bw = 660, bh = 100, by = 1080 + (1 - a3) * 30; pill(c, 540 - bw / 2, by, bw, bh, Y);
+  txt(c, 'Get your website designed', 540, by + 63, F('IN', 700, 36), NAVY, 'center'); c.restore();
   // contact rows
   const rows = [['phone', '+91 72400 22271'], ['mail', 'connect@elbowgrease.in'], ['web', 'www.elbowgrease.in']];
-  rows.forEach(([ic, s], i) => { const a = k(42.6 + i * .15), y = 1290 + i * 104 + (1 - a) * 24; c.save(); c.globalAlpha = a;
-    const x = 250; c.beginPath(); c.arc(x, y, 34, 0, 7); c.fillStyle = Y; c.fill(); icon(c, ic, x, y, NAVY);
-    txt(c, s, x + 64, y + 14, F('IN', 600, 40), '#FFFFFF'); c.restore(); });
-  const a4 = k(43.2); c.save(); c.globalAlpha = a4;
-  txt(c, 'Elbow Grease Business Solutions Pvt. Ltd.', 540, 1690, F('IN', 600, 30), 'rgba(255,255,255,.9)', 'center');
-  txt(c, 'Website concepts shown are fictional demonstrations.', 540, 1742, F('IN', 500, 24), 'rgba(255,255,255,.55)', 'center'); c.restore();
+  rows.forEach(([ic, s], i) => { const a = k(41.3 + i * .15), y = 1250 + i * 84 + (1 - a) * 24; c.save(); c.globalAlpha = a;
+    const x = 262; c.beginPath(); c.arc(x, y, 31, 0, 7); c.fillStyle = Y; c.fill(); icon(c, ic, x, y, NAVY);
+    txt(c, s, x + 60, y + 13, F('IN', 600, 38), '#FFFFFF'); c.restore(); });
+  const a4 = k(41.9); c.save(); c.globalAlpha = a4;
+  txt(c, 'Elbow Grease Business Solutions Pvt. Ltd.', 540, 1506, F('IN', 600, 30), 'rgba(255,255,255,.9)', 'center');
+  txt(c, 'Website concepts shown are fictional demonstrations.', 540, 1552, F('IN', 500, 25), 'rgba(255,255,255,.62)', 'center'); c.restore();
 }
 function icon(c, k, x, y, col) {
   c.save(); c.translate(x, y); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 3.4; c.lineCap = 'round'; c.lineJoin = 'round';
@@ -490,15 +506,68 @@ function s1v2(c, v) {
   const st = { noHero: true, nav: E(v, 2.45, .5, eo), head: E(v, 2.75, .9, eo), sub: E(v, 3.25, .5, eo) };
   V2.hook(c, v, x => { S.shilaM(x, st); if (cur && v < 4.3) S.cursor(x, cur.x, cur.y, 1.5, press); });
 }
+// ═══════════ V3 hook: frame 0 is the template audit, a scan bar snaps it into SHILA, carrying the STATIC WEBSITE chip ═══════════
+let HB; const hb = () => { if (!HB) { HB = document.createElement('canvas'); HB.width = W; HB.height = H; } return HB; };
+const WIPE0 = 930, WIPE1 = 840;
+export function wipeY(v) { const d = E(v, -.33, .95, eo), s = E(v, .55, .62, eio); return lerp(lerp(WIPE0, WIPE1, d), -40, s); }
+function staticChip(c, y, a, sub) {
+  if (a <= 0) return; c.save(); c.globalAlpha = a;
+  const f = F('IN', 700, 40), lab = 'STATIC WEBSITE', w0 = tw(c, lab, f) + 64;
+  c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 24; c.shadowOffsetY = 8; pill(c, 540 - w0 / 2, y - 38, w0, 76, '#F5B800'); c.shadowColor = 'transparent';
+  txt(c, lab, 540, y + 14, f, '#0E1B47', 'center', 3);
+  if (sub > 0) { c.globalAlpha = a * sub; const f2 = F('IN', 600, 30), s2t = 'Pre-built pages  ·  no plugins  ·  no database', w2 = tw(c, s2t, f2) + 52;
+    rr(c, 540 - w2 / 2, y + 58, w2, 56, 28); c.fillStyle = 'rgba(16,13,10,.62)'; c.fill(); txt(c, s2t, 540, y + 96, f2, '#FFF6E8', 'center'); }
+  c.restore();
+}
+function s1v3(c, v) {
+  const cur = v > 2.38 ? { x: lerp(1060, 948, E(v, 2.38, 1.1, eo)), y: lerp(1900, 1426, E(v, 2.38, 1.1, eo)) } : null;
+  const press = clamp(1 - Math.abs(v - 3.6) / .12);
+  // SHILA is already rising at frame 0
+  const st = { noHero: true, nav: 1, head: E(v, -.62, 1.0, eo), sub: E(v, .9, .5, eo) };
+  V2.hook(c, v, x => { S.shilaM(x, st); if (cur && v < 4.3) S.cursor(x, cur.x, cur.y, 1.5, press); }, { noKicker: 1, noFade: 1, ui: 1 });
+  const yw = wipeY(v);
+  if (yw > 0) {
+    // the before: the generic template under audit (red marks fully up on frame 0)
+    const b = hb().getContext('2d'); b.save(); s2(b, 8.05 + clamp((v + .33) / 1.3) * .25, { marks: 1 }); b.restore();
+    c.save(); c.beginPath(); c.rect(0, 0, W, yw); c.clip(); c.drawImage(HB, 0, -230); 
+    c.fillStyle = 'rgba(14,14,18,.18)'; c.fillRect(0, 0, W, yw);
+    const tf = F('IN', 700, 30), tl = tw(c, 'TEMPLATE SITE', tf) + 56; pill(c, 1016 - tl, 214, tl, 60, '#FF5A3C'); txt(c, 'TEMPLATE SITE', 1016 - tl / 2, 255, tf, '#fff', 'center', 2);
+    c.restore();
+    // scan bar
+    const g = c.createLinearGradient(0, yw, 0, yw + 160); g.addColorStop(0, 'rgba(255,214,120,.45)'); g.addColorStop(1, 'rgba(255,214,120,0)'); c.fillStyle = g; c.fillRect(0, yw, W, 160);
+    c.fillStyle = '#FFE7A8'; c.fillRect(0, yw - 3, W, 6); c.fillStyle = 'rgba(255,255,255,.9)'; c.fillRect(0, yw - 1, W, 2);
+  }
+  // the chip lands under the headline on frame 0, then lifts between the nav and the headline
+  const cy = lerp(1340, 560, E(v, .7, .6, eio)), ca = 1 - E(v, 3.4, .3);
+  staticChip(c, cy, ca, E(v, 1.25, .4, eo) * ca);
+}
+// ═══════════ V3 static-site spec card over "har screen par ek seamless experience" ═══════════
+function check(c, x, y, s, col) { c.save(); c.strokeStyle = col; c.lineWidth = 4.2; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(x - s * .45, y); c.lineTo(x - s * .12, y + s * .32); c.lineTo(x + s * .48, y - s * .36); c.stroke(); c.restore(); }
+function specCard(c, v) {
+  const a = E(v, 31.95, .45, eo) * (1 - E(v, 34.55, .3)); if (a <= 0) return;
+  const x = 110, y = 250 + (1 - a) * -30, w = 860, h = 360;
+  c.save(); c.globalAlpha = a;
+  c.shadowColor = 'rgba(0,0,0,.28)'; c.shadowBlur = 50; c.shadowOffsetY = 18; rr(c, x, y, w, h, 34); c.fillStyle = 'rgba(14,27,71,.92)'; c.fill(); c.shadowColor = 'transparent';
+  const f = F('IN', 700, 28), lab = 'STATIC WEBSITE', lw = tw(c, lab, f) + 44; pill(c, x + 40, y + 36, lw, 52, '#F5B800'); txt(c, lab, x + 40 + lw / 2, y + 71, f, '#0E1B47', 'center', 3);
+  // load bar: snaps full, no spinner
+  const lb = E(v, 32.3, .55, eo); rr(c, x + 70 + lw, y + 56, w - 110 - lw, 12, 6); c.fillStyle = 'rgba(255,255,255,.14)'; c.fill();
+  if (lb > 0) { rr(c, x + 70 + lw, y + 56, (w - 110 - lw) * lb, 12, 6); c.fillStyle = '#F5B800'; c.fill(); }
+  const rows = ['Pre-built pages, served as they are', 'No database, no plugin bloat', 'Light pages on every screen'];
+  rows.forEach((r, i) => { const ra = E(v, 32.55 + i * .3, .35, eo); if (ra <= 0) return; c.save(); c.globalAlpha = a * ra;
+    const yy = y + 150 + i * 72 + (1 - ra) * 14; c.beginPath(); c.arc(x + 62, yy - 11, 20, 0, 7); c.fillStyle = 'rgba(245,184,0,.18)'; c.fill(); check(c, x + 62, yy - 11, 22 * ra, '#F5B800');
+    txt(c, r, x + 104, yy, F('IN', 600, 36), '#FFFFFF'); c.restore(); });
+  c.restore();
+}
+function s6v3(c, v) { s6(c, v); specCard(c, v); }
 function s2v2(c, v) { if (v < 8.75) return s2(c, v); V2.realRoom(c, v); }
 function s7cv2(c, v) { V2.letterpress(c, v, T); }
 function s8v2(c, v) { V2.inkClose(c, v, T, endCard); }
 function s5bv2(c, v) { const sw = E(v, T.ekaise, .5, ez); if (sw < 1) { s5a(c, v); c.fillStyle = `rgba(20,6,5,${sw})`; c.fillRect(0, 0, W, H); if (sw < .6) return; c.save(); c.globalAlpha = seg(sw, .6, 1); V2.emberPhone(c, v); c.restore(); return; } V2.emberPhone(c, v); }
 
 const SHOTS = [
-  [-1, T.lekin, s1v2], [T.lekin, T.eg, s2v2], [T.eg, T.websites, s3a], [T.websites, T.distinct, s3b], [T.distinct, T.striking, s3c],
+  [-1, T.lekin, s1v3], [T.lekin, T.eg, s2v2], [T.eg, T.websites, s3a], [T.websites, T.distinct, s3b], [T.distinct, T.striking, s3c],
   [T.striking, T.refined, s4a], [T.refined, T.immersive, s4b], [T.immersive, T.elegant, V2.layouts], [T.elegant, T.smooth, s4d], [T.smooth, T.products, s4e],
-  [T.products, T.ekaise, s5a], [T.ekaise, T.desktop, s5bv2], [T.desktop, T.kyunki, s6], [T.kyunki, T.woh, V2.domain], [T.woh, T.impression, s7b], [T.impression, 41.3, s7cv2], [41.3, 99, s8v2],
+  [T.products, T.ekaise, s5a], [T.ekaise, T.desktop, s5bv2], [T.desktop, T.kyunki, s6v3], [T.kyunki, T.woh, V2.domain], [T.woh, T.impression, s7b], [T.impression, 40.0, s7cv2], [40.0, 99, s8v2],
 ];
 export function draw(c, v) {
   const sh = SHOTS.find(([a, b]) => v >= a && v < b) ?? SHOTS.at(-1);
@@ -512,7 +581,7 @@ export function draw(c, v) {
 // caption style per ground
 export function capStyle(v) {
   const L = (accent, ink) => ({ dark: false, accent, ink }), D = accent => ({ dark: true, accent });
-  if (v >= T.with) return { hide: true };
+  if (v >= 40.45) return { hide: true };   // end card covers from here
   if (v < T.lekin) return D('#F3B27E');
   if (v < T.eg) return D('#FF7A5C');
   if (v < T.distinct) return L('#B4532A');
@@ -536,6 +605,9 @@ export function capStyle(v) {
 // sound events (voice time)
 export function events() {
   const e = [], add = (t, type, o = {}) => e.push({ t, type, ...o });
+  add(-.33, 'mark'); add(-.2, 'mark'); add(.55, 'scan'); add(.75, 'tick', { g: .7 }); add(1.25, 'tick', { g: .5 });
+  add(31.95, 'swish', { g: .5 }); add(32.3, 'glide'); [32.55, 32.85, 33.15].forEach(t => add(t, 'tick', { g: .55 }));
+  [40.15, 40.24, 40.33, 40.42].forEach(t => add(t, 'snap', { g: .5 }));
   add(-.3, 'air', { dur: 4.6 }); add(10.3, 'swish', { g: .6 });
   add(2.4, 'glide'); add(2.75, 'tick'); add(2.95, 'tick', { g: .6 }); add(3.15, 'tick', { g: .5 }); add(3.6, 'tap'); add(3.68, 'whoosh', { dur: 1.2 });
   add(T.lekin, 'low', { dur: 4.6 });
@@ -551,6 +623,6 @@ export function events() {
   for (let i = 0; i < 12; i++) add(35.35 + i / 12, 'key', { i });
   add(36.44, 'tick', { g: .5 }); add(37.0, 'strike'); add(37.32, 'dive');
   [37.74, 38.06, 38.38, 38.70].forEach((t, i) => add(t, 'cut', { i }));
-  add(T.impression, 'press'); add(41.4, 'paperlift'); add(41.6, 'chime'); add(42.3, 'tick', { g: .5 });
+  add(T.impression, 'press'); add(40.0, 'paperlift'); add(40.3, 'chime'); add(41.0, 'tick', { g: .5 });
   return e.sort((a, b) => a.t - b.t);
 }

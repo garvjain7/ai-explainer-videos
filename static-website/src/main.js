@@ -1,6 +1,6 @@
 // Page for the Lemo-Opuscar renderer: window.render(t), DUR, EV, TEXTS, READY.
 // ?n=<sub-frames> motion blur (default 6) · ?nosub=1 hides captions · ?ss=<ssaa> 3D supersampling · ?site=<name> previews one site design
-import { W, H, clamp, F, tw } from './kit.js';
+import { W, H, clamp, F, tw, rr } from './kit.js';
 import * as S from './sites.js';
 import { initStage } from './stage.js';
 
@@ -56,28 +56,39 @@ if (site) {
   // ———— captions: Poppins SemiBold 44, no box, lower safe area, keyword in the scene's accent ————
   const PH2 = TL.phrases.map(([a, b, s]) => ({ a: a + FM.OFF, b: b + FM.OFF, toks: s.split(/(\*[^*]+\*)/).filter(Boolean).flatMap(part => {
     const hi = part.startsWith('*'); return part.replace(/\*/g, '').split(/(\s+)/).filter(x => x).map(x => ({ s: x, hi })); }) }));
-  for (let i = 0; i < PH2.length; i++) { const nx = PH2[i + 1]; PH2[i].e = nx ? Math.min(nx.a, PH2[i].b + .25) : PH2[i].b + .3; }
-  const CF = F('PO', 600, 44), CX = 540, CMAX = 860, CLH = 60;
-  const layout = p => {
+  for (let i = 0; i < PH2.length; i++) { const nx = PH2[i + 1]; PH2[i].e = nx ? (nx.a - PH2[i].b < .7 ? nx.a : PH2[i].b + .3) : PH2[i].b + .3; }   // short gaps: hold, never dip
+  const CF = F('PO', 600, 44), CX = 540, CMAX = 800, CLH = 58, CY0 = 1490;   // fixed, centred, inside the Reels safe area
+  const layout1 = (p, CMAX) => {
     const lines = [[]]; let wsum = 0;
     for (const t of p.toks) { const ww = tw(ctx, t.s, CF); if (/^\s+$/.test(t.s)) { if (lines.at(-1).length) { lines.at(-1).push({ ...t, w: ww }); wsum += ww; } continue; }
       if (wsum + ww > CMAX && lines.at(-1).length) { while (lines.at(-1).length && /^\s+$/.test(lines.at(-1).at(-1).s)) lines.at(-1).pop(); lines.push([]); wsum = 0; }
       lines.at(-1).push({ ...t, w: ww }); wsum += ww; }
     return lines.map(l => { while (l.length && /^\s+$/.test(l.at(-1).s)) l.pop(); return { toks: l, w: l.reduce((s, t) => s + t.w, 0) }; });
   };
+  // balanced wrap: no one-word orphans on the second line
+  const LC = new Map(); const layout = p => LC.get(p) ?? (LC.set(p, layout0(p)), LC.get(p));
+  const layout0 = p => { const L = layout1(p, CMAX); if (L.length < 2) return L; const tot = L.reduce((s, l) => s + l.w, 0);
+    for (let m = tot / L.length; m <= CMAX; m += 20) { const B = layout1(p, m); if (B.length === L.length) return B; } return L; };
+  const BK = document.createElement('canvas'); BK.width = W; BK.height = 420; const bk = BK.getContext('2d');
   const caption = (t, out) => {
     const p = PH2.find(p => t >= p.a && t < p.e); if (!p || NOSUB) return;
     const st = FM.capStyle(t - FM.OFF); if (st.hide) return;
-    const pin = clamp((t - p.a) / .14), pout = clamp((p.e - t) / .1), a = Math.min(pin, pout), dy = (1 - pin) * 10;
-    const L = layout(p), CY = st.y ?? 1560, y0 = CY - (L.length - 1) * CLH / 2 + dy;
-    ctx.save(); ctx.globalAlpha = a; ctx.lineJoin = 'round'; ctx.font = CF; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    const pin = clamp((t - p.a) / .14), pout = clamp((p.e - t) / .1), a = Math.min(pin, pout), dy = (1 - pin) * 8;
+    const L = layout(p), y0 = CY0 - (L.length - 1) * CLH / 2;
+    // frosted backing: blurred copy of the frame + a tint, so busy UI lines and photos never fight the words
+    const mw = Math.max(...L.map(l => l.w)), bw = mw + 64, bh = L.length * CLH + 34, bx = CX - bw / 2, by = y0 - 44 - 17;
+    if (a > 0) {
+      bk.clearRect(0, 0, W, 420); bk.filter = 'blur(18px)'; bk.drawImage(cv, 0, by - 60, W, bh + 120, 0, 0, W, bh + 120); bk.filter = 'none';
+      ctx.save(); ctx.globalAlpha = a; rr(ctx, bx, by, bw, bh, 26); ctx.clip();
+      ctx.drawImage(BK, 0, 60, W, bh, 0, by, W, bh);
+      ctx.fillStyle = st.dark ? 'rgba(14,12,10,.58)' : 'rgba(252,249,243,.80)'; ctx.fillRect(bx, by, bw, bh);
+      ctx.restore();
+      ctx.save(); ctx.globalAlpha = a * .5; rr(ctx, bx + .5, by + .5, bw - 1, bh - 1, 26); ctx.lineWidth = 1; ctx.strokeStyle = st.dark ? 'rgba(255,255,255,.14)' : 'rgba(0,0,0,.08)'; ctx.stroke(); ctx.restore();
+    }
+    ctx.save(); ctx.globalAlpha = a; ctx.font = CF; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     L.forEach((l, i) => {
-      let x = CX - l.w / 2; const y = y0 + i * CLH;
-      for (const tk of l.toks) {
-        if (st.dark) { ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 16; ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(0,0,0,.4)'; ctx.strokeText(tk.s, x, y); ctx.shadowBlur = 0; ctx.fillStyle = tk.hi ? st.accent : '#FFFFFF'; }
-        else { ctx.shadowColor = 'rgba(255,255,255,.6)'; ctx.shadowBlur = 10; ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.strokeText(tk.s, x, y); ctx.shadowBlur = 0; ctx.fillStyle = tk.hi ? st.accent : (st.ink ?? '#16130F'); }
-        ctx.fillText(tk.s, x, y); x += tk.w;
-      }
+      let x = CX - l.w / 2; const y = y0 + i * CLH + dy;
+      for (const tk of l.toks) { ctx.fillStyle = tk.hi ? st.accent : (st.dark ? '#FFFFFF' : (st.ink ?? '#16130F')); ctx.fillText(tk.s, x, y); x += tk.w; }
       out && out.push({ id: 'cap', text: l.toks.map(t => t.s).join(''), x0: CX - l.w / 2, y0: y - 40, x1: CX + l.w / 2, y1: y + 14 });
     });
     ctx.restore();

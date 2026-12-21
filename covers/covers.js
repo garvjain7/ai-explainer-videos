@@ -21,7 +21,7 @@ function shadow(fn, col = 'rgba(14,27,71,.22)', blur = 60, dy = 30) { c.save(); 
 await Promise.all([['IS', 400], ['ISi', 400], ['DM', 500], ['MA', 600], ['IN', 600], ['IN', 700], ['PO', 600], ['PO', 700], ['PO', 800]].map(([f, w]) => document.fonts.load(`${w} 40px ${f}`, 'Aa₹≠')));
 const I = {};
 for (const [k, p] of Object.entries({ cards: 'src/su_cards.png', aurel: 'src/ec_aurel/t_2.jpg', volta: 'src/ec_volta/t_2.jpg', solenne: 'src/ec_solenne/t_2.jpg', daily: 'src/ec_daily/t_2.jpg',
-  shila: 'src/st_site/t_1.5.jpg', ember: 'src/st_site/t_5.5.jpg', kohra: 'src/st_site/t_8.5.jpg', ostra: 'src/st_film/t_21.3.jpg', mono: 'brand/eg-monogram.png', word: 'brand/eg-wordmark.png' })) I[k] = await load(p);
+  shila: 'src/st_site/t_1.5.jpg', shila2: 'src/st_site/v2hook_4.15.jpg', ember: 'src/st_site/t_5.5.jpg', kohra: 'src/st_site/t_8.5.jpg', ostra: 'src/st_film/t_21.3.jpg', mono: 'brand/eg-monogram.png', word: 'brand/eg-wordmark.png' })) I[k] = await load(p);
 I.mono = trim(I.mono); I.word = trim(I.word); I.wordW = tint(I.word, '#FFFFFF');
 
 // ═══════════ 1 · Startup India — "Registered ≠ Recognised" ═══════════
@@ -72,7 +72,7 @@ function ecom() {
 }
 
 // ═══════════ 3 · Static website — "your first impression" ═══════════
-function stat() {
+function stat(v2 = false) {
   const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#F5F1EA'); g.addColorStop(1, '#E6DFD3'); c.fillStyle = g; c.fillRect(0, 0, W, H);
   const r = c.createRadialGradient(W * .75, 300, 50, W * .75, 300, 1100); r.addColorStop(0, 'rgba(255,252,245,.7)'); r.addColorStop(1, 'rgba(255,252,245,0)'); c.fillStyle = r; c.fillRect(0, 0, W, H);
   // paper grain
@@ -86,7 +86,7 @@ function stat() {
   press('your first', 76, 590, F('IS', 400, 110));
   c.save(); c.font = F('ISi', 400, 176); c.fillStyle = 'rgba(255,255,255,.75)'; c.fillText('impression.', 68, 763); c.fillStyle = '#B4532A'; c.fillText('impression.', 66, 760); c.restore();
   // a fan of four art-directed sites from the film
-  const cards = [['shila', -12, 235, 1275], ['ember', -4, 425, 1225], ['ostra', 4, 650, 1225], ['kohra', 12, 845, 1275]];
+  const cards = [[v2 ? 'shila2' : 'shila', -12, 235, 1275], ['ember', -4, 425, 1225], ['ostra', 4, 650, 1225], ['kohra', 12, 845, 1275]];
   const cw = 340, ch = 604;
   cards.forEach(([k, a, x, y]) => { c.save(); c.translate(x, y); c.rotate(a * Math.PI / 180);
     shadow(() => { rr(-cw / 2, -ch / 2, cw, ch, 26); c.fillStyle = '#000'; c.fill(); }, 'rgba(40,28,14,.35)', 50, 26);
@@ -94,7 +94,7 @@ function stat() {
   txt('Make that impression count.', W / 2, 1668, F('ISi', 400, 58), '#1D1A16', 'center');
 }
 
-const COVERS = [startup, ecom, stat];
-window.DUR = 3; window.EV = []; window.TEXTS = () => [];
-window.render = t => { c.save(); COVERS[Math.min(2, Math.floor(t))](); c.restore(); };
+const COVERS = [startup, ecom, () => stat(false), () => stat(true)];
+window.DUR = 4; window.EV = []; window.TEXTS = () => [];
+window.render = t => { c.save(); COVERS[Math.min(3, Math.floor(t))](); c.restore(); };
 window.render(0); window.READY = true;

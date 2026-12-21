@@ -132,7 +132,7 @@ export async function initV2(imgs) {
 }
 
 // ═══════════ HOOK (−0.33 → 4.94) ═══════════
-export function hook(c, v, drawUI) {
+export function hook(c, v, drawUI, o = {}) {
   const R = SC.room, cam = R.cam;
   // dolly toward the light, low and slow, a slight drift
   const p = clamp((v + .33) / 5.3);
@@ -145,8 +145,8 @@ export function hook(c, v, drawUI) {
   const uiA = E(v, 2.4, .5, eo);
   if (v < 3.68) {
     c.drawImage(render3D(R.s, cam, { focus: 4.0, aper: 22, vig: .5, bloom: .22 }), 0, 0, W, H);
-    if (uiA > 0) { const o = overlay(drawUI); c.drawImage(o, 0, 0); }
-    const ka = E(v, -.25, .5, eo) * (1 - E(v, 2.2, .4));
+    if (uiA > 0 || o.ui) { const ov = overlay(drawUI); c.drawImage(ov, 0, 0); }
+    const ka = o.noKicker ? 0 : E(v, -.25, .5, eo) * (1 - E(v, 2.2, .4));
     if (ka > 0) { c.save(); c.globalAlpha = ka; txt(c, 'ELBOW GREASE  ·  STATIC WEBSITE DESIGN', 540, 150, F('DM', 500, 24), 'rgba(255,246,232,.9)', 'center', 4); c.restore(); }
   } else {
     renderRT(R.s, cam, R.rt);
@@ -157,7 +157,7 @@ export function hook(c, v, drawUI) {
     c.drawImage(render3D(P.s, P.cam, { focus: r, aper: lerp(0, 40, q), vig: .12 * q }), 0, 0, W, H);
   }
   const DQ = new URLSearchParams(location.search).get('dbg'); if (DQ) { const q = DQ.split(',').map(Number); look(cam, V3(q[0], q[1], q[2]), V3(q[3], q[4], q[5])); c.drawImage(render3D(R.s, cam, {}), 0, 0, W, H); return; }
-  const fi = 1 - E(v, -.33, .35, eo); if (fi > 0) { c.fillStyle = `rgba(0,0,0,${fi})`; c.fillRect(0, 0, W, H); }
+  const fi = o.noFade ? 0 : 1 - E(v, -.33, .35, eo); if (fi > 0) { c.fillStyle = `rgba(0,0,0,${fi})`; c.fillRect(0, 0, W, H); }
 }
 let UIC; function overlay(fn) { if (!UIC) { UIC = document.createElement('canvas'); UIC.width = W; UIC.height = H; } const x = UIC.getContext('2d'); x.clearRect(0, 0, W, H); fn(x); return UIC; }
 
@@ -245,13 +245,13 @@ export function letterpress(c, v, T) {
 }
 export function inkClose(c, v, T, endCard) {
   // a navy ink roller crosses the sheet: everything under it turns navy, the pressed words stay as a blind deboss
-  const p = E(v, 41.3, .85, eio), ry = lerp(-140, H + 160, p);
+  const p = E(v, 40.0, .85, eio), ry = lerp(-140, H + 160, p);
   if (p >= 1) { endCard(c, v); return; }
   letterpress(c, v, T);
   c.save(); c.beginPath(); c.rect(0, 0, W, ry); c.clip();
   endCard(c, v);
   // blind-debossed words on the inked part, fading as the card resolves
-  const a = 1 - E(v, 41.9, .6); if (a > 0) { c.globalAlpha = a; c.font = F('IS', 400, 260); c.textAlign = 'center'; c.fillStyle = 'rgba(0,0,0,.25)'; c.fillText('First', 537, 817); c.fillStyle = 'rgba(255,255,255,.06)'; c.fillText('First', 542, 823);
+  const a = 1 - E(v, 40.6, .6); if (a > 0) { c.globalAlpha = a; c.font = F('IS', 400, 260); c.textAlign = 'center'; c.fillStyle = 'rgba(0,0,0,.25)'; c.fillText('First', 537, 817); c.fillStyle = 'rgba(255,255,255,.06)'; c.fillText('First', 542, 823);
     c.font = F('ISi', 400, 236); c.fillStyle = 'rgba(0,0,0,.25)'; c.fillText('impression.', 537, 1047); c.fillStyle = 'rgba(255,255,255,.06)'; c.fillText('impression.', 542, 1053); c.globalAlpha = 1; }
   c.restore();
   // the roller: a navy cylinder with a specular line and a wet ink edge

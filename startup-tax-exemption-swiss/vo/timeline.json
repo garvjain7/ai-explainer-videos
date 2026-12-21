@@ -1,0 +1,289 @@
+{
+"off": 0.33,
+"source": "word timings supplied by the client (0.05-0.1 s), checked against the audio envelope; caption text = exact narration",
+"phrases": [
+[
+0.08,
+2.38,
+"Kya aap jaante hain ki *Startup India recognition*"
+],
+[
+2.44,
+5.14,
+"milne se tax exemption *automatically nahi* milti?"
+],
+[
+5.82,
+7.72,
+"Income Tax Act ke *Section 140*,"
+],
+[
+7.98,
+9.62,
+"formerly *Section 80-IAC*,"
+],
+[
+9.94,
+12.18,
+"ke tahat eligible startups apne qualifying"
+],
+[
+12.24,
+14.16,
+"business profits par *hundred percent*"
+],
+[
+14.22,
+16.0,
+"tax deduction claim kar sakte hain."
+],
+[
+16.06,
+17.5,
+"*Teen consecutive years* ke liye,"
+],
+[
+17.8,
+19.96,
+"incorporation ke pehle *das saalon* ke andar."
+],
+[
+20.5,
+21.7,
+"Aur latest provisions ke tahat,"
+],
+[
+22.0,
+23.02,
+"turnover limit badhakar"
+],
+[
+23.2,
+25.36,
+"*teen sau crore rupaye* kar di gayi hai."
+],
+[
+25.4,
+27.32,
+"Elbow Grease aapki *eligibility assessment*,"
+],
+[
+27.68,
+29.84,
+"*DPIIT recognition*, *documentation*,"
+],
+[
+30.2,
+31.38,
+"*application submission* aur"
+],
+[
+31.46,
+32.58,
+"*certification process* mein"
+],
+[
+32.86,
+34.98,
+"professional assistance provide karta hai."
+],
+[
+35.04,
+36.9,
+"Apne startup ke available tax benefits"
+],
+[
+36.96,
+37.84,
+"ko *explore kijiye*,"
+],
+[
+38.2,
+40.02,
+"with *Elbow Grease Business Solutions*."
+]
+],
+"keys": {
+"recognition": 1.92,
+"exemption": 3.52,
+"nahi": 4.72,
+"sec140": 7.2,
+"formerly": 7.98,
+"iac": 8.76,
+"ketahat": 9.94,
+"eligible": 10.46,
+"business": 12.24,
+"profits": 12.54,
+"hundred": 13.44,
+"percent": 13.8,
+"deduction": 14.42,
+"teen": 16.06,
+"consecutive": 16.4,
+"years": 17.0,
+"incorporation": 17.8,
+"das": 19.12,
+"turnover": 22.0,
+"badhakar": 22.64,
+"teensau": 23.2,
+"crore": 23.78,
+"elbow": 25.4,
+"eligibility": 26.32,
+"dpiit": 27.68,
+"documentation": 29.16,
+"application": 30.2,
+"submission": 30.7,
+"certification": 31.46,
+"professional": 32.86,
+"apne": 35.04,
+"explore": 37.06,
+"with": 38.2,
+"end": 40.02,
+"automatically": 4.14,
+"available": 35.88,
+"benefits": 36.58
+},
+"words": [
+[
+0.08,
+0.2,
+0.36,
+0.68,
+1.08,
+1.26,
+1.66,
+1.92
+],
+[
+2.44,
+2.76,
+3.26,
+3.52,
+4.14,
+4.72,
+4.86
+],
+[
+5.82,
+6.14,
+6.42,
+6.64,
+6.78,
+7.2
+],
+[
+7.98,
+8.36,
+8.76
+],
+[
+9.94,
+10.08,
+10.46,
+10.88,
+11.44,
+11.74
+],
+[
+12.24,
+12.54,
+12.94,
+13.44,
+13.8
+],
+[
+14.22,
+14.42,
+14.8,
+15.04,
+15.16,
+15.42
+],
+[
+16.06,
+16.4,
+17.0,
+17.26,
+17.36
+],
+[
+17.8,
+18.46,
+18.72,
+19.12,
+19.36,
+19.62,
+19.72
+],
+[
+20.5,
+20.64,
+20.94,
+21.32,
+21.46
+],
+[
+22.0,
+22.38,
+22.64
+],
+[
+23.2,
+23.45,
+23.78,
+24.05,
+24.3,
+24.44,
+24.56,
+24.72
+],
+[
+25.4,
+25.68,
+26.02,
+26.32,
+26.84
+],
+[
+27.68,
+28.38,
+29.16
+],
+[
+30.2,
+30.7,
+31.26
+],
+[
+31.46,
+32.06,
+32.46
+],
+[
+32.86,
+33.44,
+33.84,
+34.14,
+34.4
+],
+[
+35.04,
+35.3,
+35.68,
+35.88,
+36.34,
+36.58
+],
+[
+36.96,
+37.06,
+37.54
+],
+[
+38.2,
+38.46,
+38.76,
+39.18,
+39.5
+]
+]
+}

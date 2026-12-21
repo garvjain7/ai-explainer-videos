@@ -3,8 +3,8 @@
 Read this file at the start of every new Lemo-Opuscar video for this user. It records what carries forward from earlier projects: the workflow, tools, assets, brand, technical specs, proven techniques, preferences and lessons learned. Decisions about the story of one particular film don't belong here.
 
 Working projects (useful as code templates):
-- `nidhi ssg/startup-india-recognition/`: a Hinglish explainer. `src2/` + `audio2/` + `build2.sh` is the approved 2D version.
-- `nidhi ssg/ecommerce-website/`: a Hinglish commercial with storefront UIs, product photos, a supplied voiceover and contact details on the end card.
+- `startup-india-recognition/`: a Hinglish explainer. `src2/` + `audio2/` + `build2.sh` is the approved 2D version.
+- `ecommerce-website/`: a Hinglish commercial with storefront UIs, product photos, a supplied voiceover and contact details on the end card.
 
 ---
 
@@ -252,8 +252,18 @@ python core/render/sheet.py out.jpg f1.jpg f2.jpg ... --cols 4 --w 1600   # cont
 
 ## 10. Added after the Static Website reel (Dec 2026)
 
-- **Third working project:** `nidhi ssg/static-website/`: a hybrid 2D + three.js film. Website pages are Canvas functions (`src/sites.js`) used both full-frame and as CanvasTextures on 3D planes (`src/stage.js`: one renderer + library `post.js` DOF; devices, lathe-turned ceramic bottle, exploded layers). Each 3D render is drawn into the 2D frame, so motion blur and captions work as before. A full n=6 render takes about 5 min on this laptop (RX 6500M).
+- **Third working project:** `static-website/`: a hybrid 2D + three.js film. Website pages are Canvas functions (`src/sites.js`) used both full-frame and as CanvasTextures on 3D planes (`src/stage.js`: one renderer + library `post.js` DOF; devices, lathe-turned ceramic bottle, exploded layers). Each 3D render is drawn into the 2D frame, so motion blur and captions work as before. A full n=6 render takes about 5 min on this laptop (RX 6500M).
 - **Approved direction for new website films:** design-studio showreel + product commercial. Each film has 4 fictional sites, each with its own palette and typefaces. Use macro type with depth of field, exploded layers, a responsive reflow from desktop to phone, and objects that come out of the screen.
-- **Reel covers:** `nidhi ssg/covers/` (`covers.js`, one cover per film, built from that film's own frames and site previews). Stored in each project as `<name>-cover.png/.jpg` plus `<name>-cover-grid-3x4.jpg`. Keep the key content inside y 240–1680 (the 3:4 profile-grid crop).
+- **Reel covers:** `covers/` (`covers.js`, one cover per film, built from that film's own frames and site previews). Stored in each project as `<name>-cover.png/.jpg` plus `<name>-cover-grid-3x4.jpg`. Keep the key content inside y 240–1680 (the 3:4 profile-grid crop).
 - **Mastering:** `mux.sh` can land at −14.6 LUFS with a −1.5 dBFS peak. If so, adjust the audio only: `volume=+0.6dB,alimiter=limit=0.82` with `-c:v copy`.
 - **Voice check:** a voice offset that stays the same at every check point is the proof that the voice is unaltered. Where music is under the voice, correlation is about 0.82–0.97, so choose windows inside speech.
+- **Static Website V2 (Dec 2026):** `static-website-final-v2.mp4` (V1 kept; V1 source in `static-website/v1-source/`). Scenes added in `src/v2.js`: a concrete room lit through a two-slit spotlight cookie (`SpotLight.map`; a wall that blocks the sun must have `castShadow=false`), an HDRI-lit phone and laptop, a layouts glide, a domain macro and an ink-roller close. Debug the room with `--q "dbg=x,y,z,tx,ty,tz"` and always at the full 1080x1920 (smaller `--size` crops the frame).
+
+## 11. Added after the Startup Tax Exemption reel (Dec 2026) — Funding & Schemes identity
+
+- **Project:** `startup-tax-exemption/` (Data Physicalization, No. 96). One continuous take along a travertine table (`src/set.js` objects as pure functions of voice time, `src/film.js` camera track + pinned readings + navy iris end card). Full n=6 render ≈ 15 min.
+- **Funding & Schemes look (reuse):** greige sweep #C9C1B4, travertine, oak, brass rulers/seals, frosted glass, ceramic, one accent = EG yellow enamel on the object that matters; navy #0E1B47 ink; Inter 200/300 figures, DM Mono units/source line, Instrument Serif headings; series tag "ELBOW GREASE · FUNDING & SCHEMES" + source line top-left (y 236/270); end card = navy iris opening from the last object.
+- **Timings:** client-supplied word timings (ElevenLabs-style, 0.05–0.1 s) beat faster-whisper here (Whisper was 0.1–0.3 s off on several hit words). Prefer them when supplied; verify a few against the RMS envelope. Keep caption text = exact script.
+- **Fonts:** Instrument Serif and DM Mono have no ₹ or ≠ glyphs; set ₹ figures in Inter.
+- **Swiss Motion version (approved style for number-led Funding & Schemes reels):** `startup-tax-exemption-swiss/`. 2D only (renders in ~1 min). 6-column grid (margin 72, gutter 24, module 136, rows every 160 px from y 200); one column of pages scrolled by the camera; Archivo only; navy ink + EG yellow as the single signal colour (the yellow module = the benefit, the only off-grid element); captions set flush left, word by word on timestamps (`vo/timeline.json` has a `words` array). The 3D Data Physicalization version was judged a poor fit for scheme explainers. Halftone Dossier is the agreed candidate for a separate myth-buster/compliance series.
+- **Dimensional Editorial (approved direction, 2.5D-3D, first used in `msme-udyam/`):** three.js world with perspective camera, stylised matte objects (paper slabs, navy clay blocks, yellow signal pieces), Poly Haven studio HDRI + one shadowed key light, `core/three/post.js` (DOF aper = 7 x focus distance, GTAO, ssaa 2; ~6 min per 59 s render). One continuous camera (time-based Catmull-Rom through keys, never stops); one hero object carries the idea; objects sink/rise on words instead of page changes; 2D overlay only for tracked labels, data table, captions and end panel. Captions centred at a fixed y (1500), phrases from `vo/phrases.json` shared with the SRT. Plan from reel type, the one idea, audience and the post first (memory: no-powerpoint-style-explainers). CTAs must not narrow services or overcommit.
