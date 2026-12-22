@@ -1,0 +1,21 @@
+// Hinglish captions from the locked voiceover (whisper word times, hand-checked). Film time = voice time.
+export const CAPS = [
+  [0.00, 2.05, 'Uttar Pradesh mein startup chala rahe hain?'],
+  [2.08, 3.60, 'Toh funding ki kami ko'],
+  [3.66, 5.05, 'apne business ki growth mein'],
+  [5.10, 6.42, 'rukawat mat banne dijiye.'],
+  [6.46, 9.40, 'Uttar Pradesh Startup Policy 2026'],
+  [9.50, 11.35, 'ke tahat eligible startups ko'],
+  [11.40, 14.34, 'har mahine ₹20,000 ka sustenance allowance,'],
+  [14.38, 16.78, '₹10 lakh tak ka prototype grant'],
+  [16.84, 19.55, 'aur ₹15 lakh tak ki seed capital assistance'],
+  [19.62, 20.40, 'mil sakti hai.'],
+  [20.44, 23.20, 'Special cases mein ₹50 lakh tak ki'],
+  [23.38, 26.10, 'seed capital assistance par bhi vichar kiya ja sakta hai.'],
+  [26.18, 28.15, 'Elbow Grease aapke business ki'],
+  [28.22, 31.55, 'eligibility, funding requirements aur proposal preparation'],
+  [31.60, 33.68, 'mein professional consultancy provide karta hai.'],
+  [33.74, 36.90, 'Apne business ko growth ka agla mauka dijiye.'],
+  [36.98, 39.48, 'Connect with Elbow Grease Business Solutions.'],
+  [39.52, 41.50, 'Comment karein “UP”.'],
+];
