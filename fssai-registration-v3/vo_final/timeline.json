@@ -1,0 +1,180 @@
+{
+ "_note": "Voice-time phrases from the supplied word-level timestamps (vo_final/words.json). Film time = voice time (OFF = 0).",
+ "phrases": [
+  [
+   0.08,
+   0.74,
+   "Cloud *kitchen*,"
+  ],
+  [
+   1.06,
+   2.88,
+   "*bakery*, cafe ya *restaurant*."
+  ],
+  [
+   3.32,
+   6.12,
+   "Bina sahi *FSSAI registration* ya licence"
+  ],
+  [
+   6.18,
+   7.44,
+   "ke food business shuru karna"
+  ],
+  [
+   7.8,
+   9.34,
+   "ek *legal risk* hai."
+  ],
+  [
+   9.4,
+   10.6,
+   "Galat licence *category*"
+  ],
+  [
+   10.7,
+   12.22,
+   "ya incomplete *documentation*"
+  ],
+  [
+   12.28,
+   12.88,
+   "ki wajah se"
+  ],
+  [
+   13.22,
+   14.54,
+   "application mein *queries*"
+  ],
+  [
+   14.6,
+   15.78,
+   "aur *delays* aa sakte hain."
+  ],
+  [
+   16.2,
+   17.24,
+   "Business ki *category*,"
+  ],
+  [
+   17.54,
+   18.36,
+   "annual *turnover*"
+  ],
+  [
+   18.52,
+   19.48,
+   "aur operating *scale*"
+  ],
+  [
+   19.54,
+   20.2,
+   "ke hisaab se"
+  ],
+  [
+   20.62,
+   21.56,
+   "*Basic Registration*,"
+  ],
+  [
+   21.96,
+   22.66,
+   "*State Licence*"
+  ],
+  [
+   22.92,
+   23.84,
+   "ya *Central Licence*"
+  ],
+  [
+   23.9,
+   25.4,
+   "ki requirement hoti hai."
+  ],
+  [
+   25.44,
+   26.92,
+   "*Elbow Grease* Business Solutions"
+  ],
+  [
+   27.08,
+   28.14,
+   "aapke liye complete"
+  ],
+  [
+   28.34,
+   30.4,
+   "*FSSAI registration* aur *licensing*"
+  ],
+  [
+   30.46,
+   32.1,
+   "process *handle* karta hai —"
+  ],
+  [
+   32.2,
+   33.24,
+   "sahi *category* selection"
+  ],
+  [
+   33.32,
+   34.84,
+   "se lekar *documentation*,"
+  ],
+  [
+   35.1,
+   36.22,
+   "*filing* aur licence"
+  ],
+  [
+   36.32,
+   37.5,
+   "*prapt* karne tak."
+  ],
+  [
+   37.58,
+   39.62,
+   "*Naya* FSSAI licence banwana ho,"
+  ],
+  [
+   39.88,
+   40.9,
+   "ya *existing* licence"
+  ],
+  [
+   41.0,
+   42.5,
+   "*renew* ya *upgrade* karwana ho —"
+  ],
+  [
+   42.88,
+   44.06,
+   "humse *connect* karein."
+  ],
+  [
+   44.12,
+   45.3,
+   "Apne food business ki"
+  ],
+  [
+   45.44,
+   46.8,
+   "*FSSAI* registration"
+  ],
+  [
+   46.86,
+   47.86,
+   "aur licensing ke liye"
+  ],
+  [
+   48.18,
+   49.1,
+   "neeche *comment* karein"
+  ],
+  [
+   49.46,
+   50.38,
+   "“*FSSAI*”."
+  ]
+ ]
+}

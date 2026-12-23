@@ -1,0 +1,1 @@
+Voiceover client-supplied, unaltered. Picture: original 2D canvas animation (engine from the UP Startup Policy reel). Font Archivo (SIL OFL). India map: Datameet boundaries as used in the UP reel (see ../up-startup-policy/CREDITS.md). Music/foley synthesised. Logos: Elbow Grease. Facts: FACTS.md (DST/NSTEDB).

@@ -276,5 +276,50 @@ save it in the project's `vo/`, and time caption words and scene changes from it
 
 ## FSSAI Registration & Licensing reel (21 Dec 2026)
 
-`fssai-registration/fssai-registration-final.mp4` (50.53 s). "Shutter up": product-led 3D (three.js, `src/kit.js` props are reusable), no Swiss layout.
-Delivered; **verdict not yet given**. Since April 2026 FSSAI licences are perpetual (annual fee, no renewal); see its `FACTS.md`.
+**Status (22 Dec 2026): NOT approved. Three attempts, none is what the user wants. Next step is reference research, not another build.**
+
+### The brief
+Instagram reel advertising Elbow Grease's FSSAI registration and licensing **services** (not food products, not DIY registration). 1080×1920, 30 fps, 50.53 s.
+- Voiceover: `C:\Users\hp\Downloads\ElevenLabs_2026-12-21T13_29_25_Bunty - Energetic, Expressive and Fun_pvc_s50_sim75_v4.mp3`. Use unaltered: no regenerating, rewriting, speeding up or cutting. Copies: `fssai-registration/assets/voiceover.mp3`, `fssai-registration-v3/vo_final/voiceover.mp3` (byte-identical, 50.52 s).
+- The user supplied word-level timestamps (117 words): `fssai-registration/vo/words.json` (also in v3 `vo_final/`), phrases in `vo/phrases.json`.
+- Script (Roman Hinglish): "Cloud kitchen, bakery, cafe ya restaurant. Bina sahi FSSAI registration ya licence ke food business shuru karna ek legal risk hai. Galat licence category ya incomplete documentation ki wajah se application mein queries aur delays aa sakte hain. Business ki category, annual turnover aur operating scale ke hisaab se Basic Registration, State Licence ya Central Licence ki requirement hoti hai. Elbow Grease Business Solutions aapke liye complete FSSAI registration aur licensing process handle karta hai: sahi category selection se lekar documentation, filing aur licence prapt karne tak. Naya FSSAI licence banwana ho, ya existing licence renew ya upgrade karwana ho: humse connect karein. Apne food business ki FSSAI registration aur licensing ke liye neeche comment karein "FSSAI"."
+- Rules from the brief: captions in readable Roman Hinglish keeping the spoken wording; do not oversimplify licence eligibility; no implied guaranteed approval; renewal, new and upgrade must be three distinct transformations; premium branded end card with Comment "FSSAI" and contacts (+91 72400 22271, connect@elbowgrease.in, www.elbowgrease.in); CTA must not narrow or overcommit (section 1). Original brief wanted a product-led 3D commercial with Swiss Motion only where necessary, treatment and styleframes before the full render, a caption-to-scene semantic audit, and deliverables of MP4, SRT, source and credits.
+- Verified facts (21 Dec 2026, official FSSAI PDFs; full list in `fssai-registration/FACTS.md`): from 1 April 2026 Registration up to ₹1.5 cr turnover, State above ₹1.5 cr to ₹50 cr, Central above ₹50 cr (restaurants, bakeries and similar); importers and e-commerce need Central at any turnover; criteria differ by kind of business; licences are perpetual (FAQ 27 Mar 2026) with annual fee on time, no renewal. **The voiceover says "renew"** while renewal no longer applies. Handled on screen with a note. Offered to the user: re-record that line, e.g. "existing licence ko upgrade ya active rakhna ho". Still unanswered.
+
+### Attempts and verdicts
+| Attempt | Where | What it was | Verdict |
+|---|---|---|---|
+| v1 "Shutter up" | `fssai-registration/fssai-registration-final.mp4`, `src/`, `build.sh` | Procedural three.js 3D, navy void, repeated title/object/caption layout | "It's okay, but not that good": toy-like geometry, unclear scenes, rough finish |
+| Styleframes (3) | `fssai-registration/samples/` | Higgsfield Nano Banana 3 photoreal Indian shop plates plus PIL titles and captions | **Rejected:** static AI backgrounds plus text overlays and zooms is not motion graphics. Reconsider the three-pathways composition entirely |
+| v2 motion preview | `fssai-registration/preview-v2/out/fssai-v2-motion-preview.mp4` (14.6 s, silent) | Hybrid: photo planes, 3D licence, turnover tube, shutter wipe | Superseded: user then said "make it like the startup india reel only" |
+| v3 Swiss Motion | `fssai-registration-v3/fssai-registration-v3-final.mp4` | Startup India v2 grammar: light grid, chips, cards, one dark turnover-gauge beat, navy brand page, "Comment FSSAI" end card | **Rejected 22 Dec:** "Again they look like a PPT. I still can't get that thing of AI explainer videos." |
+
+### Key lesson (do not repeat)
+The user asked for the Startup India style, then rejected the result as PPT-like. Cards, chips, checklist rows and UI widgets on a grid read as slides **even when animated well** (this also applies to Startup India v2, MSME v2 and the UP reel; their "Approved" status was relative to earlier worse versions, and is not the user's target look). Do not build a fifth attempt on a guess. The user has not yet been able to name or show the target. What they call "AI explainer videos" is still undefined: candidates are AI-generated cinematic clips with kinetic captions, illustrated or animated characters acting the story, or full-frame kinetic type with flying objects. Do not assume one.
+
+### Agreed next step: reference research first
+The user asked me to find real references (Instagram, YouTube, other) on topics close to FSSAI and to analyse them, without a fixed boundary, spending credits economically.
+- **vidIQ has 3 credits** (renewable 150, resets **27 Dec 2026**). Every paid vidIQ call costs more (outlier search 5, reel watcher 10, YouTube watcher 25). **TubeLab balance 0.** No credits have been spent on this research.
+- Free routes, best first: (1) the user saves or screen-records 3 to 5 reels they like into `D:\AI Explainer Video\references\`; I extract frames and contact sheets with ffmpeg, measure cut rhythm, transcribe audio with faster-whisper; (2) built-in browser pane for frames, or Claude in Chrome with the user's own login (Instagram may need sign-in; ask first); (3) after 27 Dec, a small vidIQ budget (about 3 outlier searches plus a handful of reel breakdowns; they return text only, no frames).
+- Use paid analysis only on candidates already shortlisted from free data. Ask before any spend over 20 credits.
+- Then: write down what the references do that our films don't (shot types, characters, transitions, caption style, pace, how numbers and rules are shown), propose a treatment, show a short animated preview of representative scenes **before** committing to the full render (the user asked for this earlier: static styleframes alone are insufficient).
+
+### Files
+- `fssai-registration-v3/` (v3 project): `src/film.js` (scenes and sound events), `src/kit.js` (copied Startup India kit), `src/kit2.js` (food icons, licence sheet), `src/main.js`, `tools/mk_timeline.py` (captions from word indices), `tools/srt.py`, `audio2/` (score, foley, mix adapted with OFF = 0), `build.sh [draft]` (full build about 7 min, draft about 2 min), `NOTES.md`. `fssai-registration_hinglish.srt` (35 cues).
+- v1 `fssai-registration/`: `tools/fix1–fix5.py` already applied, do not rerun; `sh build.sh` overwrites the v1 final mp4.
+- Library tooling: `qa/motion_audit.py` lives in `D:\AI Explainer Video\qa\`, not in the library; it needs the out dir to exist. Higgsfield generation terms for commercial use were never verified. Nothing from this thread is committed to git.
+
+## NIDHI SSS reel (nidhi-sss/)
+Mascot Screencast, mascot "Nib", fictional product AquaSense. Final: nidhi-sss/nidhi-sss-final.mp4 (1080x1920, 30fps, 51.5s, -14.1 LUFS, TP -1.6). SRT: nidhi-sss_hinglish.srt. Voice used unaltered (xcorr lag 0 ms). Facts in FACTS.md: up to Rs 1 crore only in exceptional cases, via incubators; never imply guaranteed funding. Rebuild: `sh build.sh`.
+
+## NIDHI SSS v2 (nidhi-sss-v2/) — "Fuel, then the cut"
+Rebuild of the NIDHI reel as one continuous three.js cinematic world (glass prototype → NIDHI seed docks → DST monolith/sieve → "UP TO ₹1 CRORE" after the 19.0–19.1 silence → launch → rough stone cut into a gem → workshop stations → end card). Same locked voiceover/timestamps/CTA. Output `nidhi-sss-v2-final.mp4` (v1 untouched). Build: `sh build.sh` (draft: `sh build.sh draft`). Original synthesised score + foley. QA: -14.1 LUFS, TP -1.6, voice xcorr lag 0, one intentional 0.1 s dip-to-black at 28.97.
+
+## NIDHI SSS v3 (nidhi-sss-v3/) — "Poster pages"
+User rejected v1 (template+mascot) and v2 (3D render); asked for Swiss motion with better type, contrast, hierarchy, not strictly the theme. Built as 2D full-bleed pages with hard camera pans, one signal yellow, Inter 900, upward colour-sweep transitions. Pitfalls avoided came from our own earlier Swiss/FSSAI films (sparse frames, small type, cards/chips, holds). Output `nidhi-sss-v3-final.mp4`. Render ~1 min.
+
+## NIDHI SSS v4 (nidhi-sss-v4/) — UP-policy look
+After v1-v3 were rejected ("can't see greatness") the user pointed to the Startup India recognition reel and the UP Startup Policy reel as the style they love. v4 reuses the UP engine and visual grammar (objects that carry meaning, yellow/paper/night pages, white caption box). Output `nidhi-sss-v4-final.mp4`.
+
+## NIDHI SSS v5 (nidhi-sss-v5/) — original seed-and-greenhouse film
+v4 note above ("UP-policy look") is superseded: the user said the UP and Startup India reels are standards for hierarchy/design only, never elements to copy. v5 is an original flat plant-growth illustration film (canvas 2D, src/art.js + src/main.js), locked voiceover/timings/audio pipeline reused. Final: nidhi-sss-v5-final.mp4 (-14.1 LUFS, TP -1.6).
